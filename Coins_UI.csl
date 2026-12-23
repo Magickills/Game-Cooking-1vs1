@@ -1,0 +1,11 @@
+
+draw_coins :: proc(player: Player) {
+    UI.uidoc_clear_bindings();
+    document := get_asset(UIDoc_Asset, "UI/principal UI.uidoc");
+    if document == null return;
+
+    UI.uidoc(document, true, player);
+}
+
+
+    

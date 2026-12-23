@@ -1,0 +1,31 @@
+    Cooking_teleport :: class : Interactable {
+        teleport: bool;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Go to the cooking competition ?");
+        this.set_hold_text("Cooking time...");
+        required_hold_time = 0.25;
+        radius = 1.25;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if teleport return false;
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        teleport = true;
+        rngSeed: u64 = rng_root_seed();
+
+    roll := rng_range_int(ref rngSeed, 1, 2);
+
+    if roll == 1 {
+    player.entity.set_local_position({-96.2358551,76.1057281});
+    player.entity.set_local_position({-89.1230011,76.4830246});
+    }  else {
+    player.entity.set_local_position({-89.1230011,76.4830246});
+    player.entity.set_local_position({-96.2358551,76.1057281});
+    }
+    }
+    }
